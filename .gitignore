@@ -1,0 +1,15 @@
+# LaTeX
+*.aux
+*.log
+*.nav
+*.out
+*.pdf
+*.snm
+*.sty
+*.toc
+
+# Beamer theme
+*.tar.gz
+
+# Images
+img/*.png
