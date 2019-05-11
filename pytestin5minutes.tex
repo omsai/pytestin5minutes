@@ -43,25 +43,46 @@
     \begin{itemize}
     \item Interactive tests
       \begin{lstlisting}
-        >>> compute(dataset_1) == 42
+        >>> compute(dataset) == 42
         True
       \end{lstlisting}
     \item Print statements
       \begin{lstlisting}
-        result = compute(dataset_1)
+        result = compute(dataset)
         print(result)
         # 42
       \end{lstlisting}
     \end{itemize}
   \item Automated testing preserves all that work
     \begin{lstlisting}
-      def test_dataset_1_converges(dataset_1):
-          assert compute(dataset_1) == 42
+      def test_dataset_converges(dataset):
+          assert compute(dataset) == 42
     \end{lstlisting}
   \end{itemize}
 \end{frame}
 
-\begin{frame}{Unit test frameworks create environments for you}
+\begin{frame}[fragile]{Unit test frameworks create environments for you}
+  \begin{itemize}
+  \item To reproducibly test code, you need \alert{fixtures}. Fixtures
+    pretend to be:
+    \begin{enumerate}
+    \item Databases
+    \item Datetime
+    \item Files and directories
+    \item E-mail SMTP servers
+    \item \ldots
+    \end{enumerate}
+  \item \alert{Setup} and \alert{teardown} happen for each fixture.
+  \item Therefore fixtures provide an environment for your code to
+    interact with
+  \item In \texttt{pytest}, \texttt{test\_*} function arguments like
+    \texttt{dataset} here are actually functions!~\ldots which take
+    care of the setup and teardown
+    \begin{lstlisting}
+      def test_dataset_converges(dataset):
+          assert compute(dataset) == 42
+    \end{lstlisting}
+  \end{itemize}
 \end{frame}
 
 \begin{frame}{Many advantages of unit tests}
