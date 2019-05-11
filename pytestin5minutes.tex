@@ -1,10 +1,11 @@
 \documentclass{beamer}
-\usepackage{mathastext}         % non-italic math font
-\usepackage{booktabs}           % toprule, midrule
+\usepackage{listings}
+\usepackage{lstautogobble}      % Remove leading indentation in lsitings
 
 \usetheme[numbering=progressbar]{focus}
 \definecolor{background}{RGB}{255, 255, 255} % Match with pytest logo.
 \setbeamerfont{footnote}{size=\tiny}
+\lstset{language=Python, autogobble}
 
 \graphicspath{{img/}}
 \title{Unit testing in 5 minutes}
@@ -24,6 +25,27 @@
 \end{frame}
 
 \begin{frame}[fragile]{Unit tests preserve manual work}
+  \begin{itemize}
+  \item You already write tests all the time!
+    \begin{itemize}
+    \item Interactive tests
+      \begin{lstlisting}
+        >>> compute(input_1) == 42
+        True
+      \end{lstlisting}
+    \item Print statements
+      \begin{lstlisting}
+        result = compute(input_1)
+        print(result)
+        # 42
+      \end{lstlisting}
+    \end{itemize}
+  \item Automated testing preserves all that work
+    \begin{lstlisting}
+      def test_dataset_1_converges():
+          assert compute(my_input) == 42
+    \end{lstlisting}
+  \end{itemize}
 \end{frame}
 
 \begin{frame}{Unit test frameworks create environments for you}
