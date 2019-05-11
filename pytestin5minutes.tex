@@ -3,11 +3,15 @@
 \usepackage{booktabs}           % toprule, midrule
 
 \usetheme[numbering=progressbar]{focus}
+\definecolor{background}{RGB}{255, 255, 255} % Match with pytest logo.
 \setbeamerfont{footnote}{size=\tiny}
 
 \graphicspath{{img/}}
 \title{Unit testing in 5 minutes}
-\titlegraphic{\includegraphics[scale=1.5]{pytest1}}
+\titlegraphic{
+  \begin{picture}(0,0)
+    \put(-100,-75){\includegraphics[scale=2]{pytest1}}
+  \end{picture}}                % chktex 31
 \subtitle{Greater Hartford Python meetup}
 \author{Pariksheet Nanda}
 \institute{University of Connecticut}
