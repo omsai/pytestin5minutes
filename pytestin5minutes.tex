@@ -30,20 +30,20 @@
     \begin{itemize}
     \item Interactive tests
       \begin{lstlisting}
-        >>> compute(input_1) == 42
+        >>> compute(dataset_1) == 42
         True
       \end{lstlisting}
     \item Print statements
       \begin{lstlisting}
-        result = compute(input_1)
+        result = compute(dataset_1)
         print(result)
         # 42
       \end{lstlisting}
     \end{itemize}
   \item Automated testing preserves all that work
     \begin{lstlisting}
-      def test_dataset_1_converges(input_1):
-          assert compute(input_1) == 42
+      def test_dataset_1_converges(dataset_1):
+          assert compute(dataset_1) == 42
     \end{lstlisting}
   \end{itemize}
 \end{frame}
