@@ -85,7 +85,30 @@
   \end{itemize}
 \end{frame}
 
-\begin{frame}{Many advantages of unit tests}
+\begin{frame}[fragile]{Many advantages of unit tests}
+  \begin{enumerate}
+  \item Improves code design
+  \item Documents complex code
+  \item Trivial to fix bugs from reports
+  \item Badge of honor: quality and transparency
+    \begin{tabular}{cccc}
+    \includegraphics[scale=0.5]{cov15} &
+    \includegraphics[scale=0.5]{cov45} &
+    \includegraphics[scale=0.5]{cov80} &
+    \includegraphics[scale=0.5]{cov97}
+    \end{tabular}
+    % This coverage.py output is straight from
+    % https://coverage.readthedocs.io/
+    \begin{lstlisting}[language=]
+# coverage report -m
+Name                 Stmts   Miss  Cover   Missing
+----------------------------------------------------
+my_program.py           20      4    80%   33-35, 39
+my_other_module.py      56      6    89%   17-23
+----------------------------------------------------
+TOTAL                   76     10    87%
+    \end{lstlisting}
+  \end{enumerate}
 \end{frame}
 
 \begin{frame}{pytest is simple but powerful from plugins}
