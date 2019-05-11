@@ -7,7 +7,7 @@
 *.snm
 *.sty
 *.toc
-
+*.vrb
 # Beamer theme
 *.tar.gz
 
