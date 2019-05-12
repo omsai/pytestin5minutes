@@ -19,6 +19,9 @@
 *.fdb_latexmk
 *.fls
 
+# Handout
+*-handout.tex
+
 # Beamer theme
 *.tar.gz
 

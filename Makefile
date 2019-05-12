@@ -8,10 +8,14 @@ theme_other_files := $(addsuffix themefocus.sty,$(addprefix beamer,$(theme_infix
 theme_files := beamerthemefocus.sty $(theme_other_files)
 
 .PHONY : default
-default : pytestin5minutes.pdf
+default : pytestin5minutes.pdf pytestin5minutes-handout.pdf
 
 %.pdf : %.tex img theme
 	latexmk -pdf $<
+
+# .INTERMEDIATE : %-handout.tex
+%-handout.tex : %.tex
+	sed -E 's#(documentclass\[)#\1handout,#' < $< > $@
 
 .PHONY : img
 img :
