@@ -1,6 +1,8 @@
 \documentclass[color=usenames,dvipsnames]{beamer}
 \usepackage{listings}
 \usepackage{lstautogobble}      % Remove leading indentation in lsitings
+\usepackage[backend=biber,style=numeric-comp,sorting=none]{biblatex}
+\addbibresource{references.bib}
 
 \usetheme[numbering=progressbar]{focus}
 \definecolor{background}{RGB}{255, 255, 255} % Match with pytest logo.
@@ -134,7 +136,22 @@ TOTAL                   76     10    87%
   \end{itemize}
 \end{frame}
 
+\appendix
 \begin{frame}{Resources to use tests in your next Python project}
+  \begin{enumerate}
+  \item \fullcite{feathers_working_2005}
+  \item Software Carpentry lesson:
+    \url{https://katyhuff.github.io/python-testing/}
+  \item Examples
+    \begin{enumerate}
+    \item Hundreds of tests for Conway's game of life using
+      \texttt{pytest.parametrize}:
+      \url{https://gitlab.com/omsai/gdcr2018}
+    \item Many types of tests:
+      \url{https://github.uconn.edu/HPC/gpfsclean}
+    \end{enumerate}
+  \item This persentation: \url{https://omsai.gitlab.io/pytestin5minutes}
+  \end{enumerate}
 \end{frame}
 
 \end{document}

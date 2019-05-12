@@ -8,6 +8,13 @@
 *.sty
 *.toc
 *.vrb
+
+# Biber
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+
 # Beamer theme
 *.tar.gz
 
