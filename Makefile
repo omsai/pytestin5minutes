@@ -10,8 +10,12 @@ theme_files := beamerthemefocus.sty $(theme_other_files)
 .PHONY : default
 default : pytestin5minutes.pdf
 
-%.pdf : %.tex theme
+%.pdf : %.tex img theme
 	latexmk -pdf $<
+
+.PHONY : img
+img :
+	$(MAKE) -C $@/
 
 .PHONY : theme
 theme : $(theme_files) $(theme_font_file)
