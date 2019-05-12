@@ -40,9 +40,9 @@
 \end{frame}
 
 \begin{frame}[fragile]{Unit tests preserve manual work}
-  \begin{itemize}
+  \begin{itemize}[<+->]
   \item You already write tests all the time!
-    \begin{itemize}
+    \begin{itemize}[<+->]
     \item Interactive tests
       \begin{lstlisting}
         >>> compute(dataset) == 42
@@ -64,15 +64,15 @@
 \end{frame}
 
 \begin{frame}[fragile]{Unit test frameworks create environments for you}
-  \begin{itemize}
+  \begin{itemize}[<+->]
   \item To reproducibly test code, you need \alert{fixtures}. Fixtures
     pretend to be:
     \begin{enumerate}
-    \item Databases
-    \item Datetime
-    \item Files and directories
-    \item E-mail SMTP servers
-    \item \ldots
+    \item<1-> Databases
+    \item<2-> Datetime
+    \item<2-> Files and directories
+    \item<2-> E-mail SMTP servers
+    \item<2-> \ldots
     \end{enumerate}
   \item \alert{Setup} and \alert{teardown} happen for each fixture.
   \item Therefore fixtures provide an environment for your code to
@@ -88,7 +88,7 @@
 \end{frame}
 
 \begin{frame}[fragile]{Many advantages of unit tests}
-  \begin{enumerate}
+  \begin{enumerate}[<+->]
   \item Improves code design
   \item Documents complex code
   \item Trivial to fix bugs from reports
@@ -101,7 +101,8 @@
     \end{tabular}
     % This coverage.py output is straight from
     % https://coverage.readthedocs.io/
-    \begin{lstlisting}[language=]
+    \begin{uncoverenv}<+->
+      \begin{lstlisting}[language=]
 # coverage report -m
 Name                 Stmts   Miss  Cover   Missing
 ----------------------------------------------------
@@ -109,7 +110,8 @@ my_program.py           20      4    80%   33-35, 39
 my_other_module.py      56      6    89%   17-23
 ----------------------------------------------------
 TOTAL                   76     10    87%
-    \end{lstlisting}
+      \end{lstlisting}
+    \end{uncoverenv}
   \end{enumerate}
 \end{frame}
 
@@ -117,8 +119,8 @@ TOTAL                   76     10    87%
   \begin{itemize}
   \item More powerful than python's built-in \texttt{unittest} module
   \item Better maintained than \texttt{nose2}
-  \item Many plugins to add fixtures
-  \item \ldots including plugins to interact with other python programs:
+  \item<2-> Many plugins to add fixtures
+  \item<2-> \ldots including plugins to interact with other python programs:
     \begin{itemize}
     \item \texttt{pytest-pylint}
     \item \texttt{pytest-coverage}
