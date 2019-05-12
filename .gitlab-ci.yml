@@ -1,0 +1,10 @@
+image: raabf/latex-versions:texlive2018
+
+pages:
+  stage: deploy
+  artifacts:
+    paths:
+      - public/
+  script:
+    - make
+    - cp -v *.pdf public/
