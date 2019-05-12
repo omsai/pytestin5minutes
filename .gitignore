@@ -15,6 +15,10 @@
 *.blg
 *.run.xml
 
+# Latexmk
+*.fdb_latexmk
+*.fls
+
 # Beamer theme
 *.tar.gz
 

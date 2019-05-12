@@ -7,8 +7,14 @@ theme_font_file := beamerfontthemefocus.sty
 theme_other_files := $(addsuffix themefocus.sty,$(addprefix beamer,$(theme_infixes)))
 theme_files := beamerthemefocus.sty $(theme_other_files)
 
-.PHONY : all
-all : $(theme_files) $(theme_font_file)
+.PHONY : default
+default : pytestin5minutes.pdf
+
+%.pdf : %.tex theme
+	latexmk -pdf $<
+
+.PHONY : theme
+theme : $(theme_files) $(theme_font_file)
 
 $(theme_font_file) : $(tarball)
 	tar --strip-components=1 -xf $< $(tardir)/$@
@@ -23,6 +29,9 @@ $(theme_files) : $(tarball)
 $(tarball) :
 	wget $(focus) -O $@
 
-.PHONY : clean
+.PHONY : clean clean-sty
 clean :
+	git check-ignore * | grep -v -e .sty -e .tar.gz | xargs rm -f
+
+clean-sty :
 	rm -f *.sty
