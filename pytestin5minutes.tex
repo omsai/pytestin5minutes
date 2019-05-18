@@ -10,16 +10,19 @@
 \lstset{
   language=python,
   autogobble,
+  showstringspaces=false,
+  upquote=true,
   basicstyle=\small\ttfamily,
   % For color names, see
   % https://en.wikibooks.org/wiki/LaTeX/Colors#The_68_standard_colors_known_to_dvips
   commentstyle=\color{BrickRed},
   keywordstyle=\color{Purple},
+  stringstyle=\color{BrickRed},
   classoffset=1,
-  morekeywords={True, False},
+  morekeywords={True, False, @pytest, fixture},
   keywordstyle=\color{ForestGreen},
   classoffset=0,
-  morekeywords={assert},
+  morekeywords={assert, yield},
 }
 
 \graphicspath{{img/}}
@@ -64,27 +67,47 @@
   \end{itemize}
 \end{frame}
 
-\begin{frame}[fragile]{Unit test frameworks create environments for you}
+\begin{frame}[fragile]{Test fixtures replace real objects}
+    \begin{lstlisting}
+      @pytest.fixture
+      def dataset():
+          conn = sqlite3.connect(':memory:')
+          cursor = conn.cursor()
+          records = [('chemistry', 17), ('biology', 25)]
+          cursor.execute('CREATE TABLE optimal (domain text, result real)')
+          cursor.executemany('INSERT INTO optimal VALUES (?, ?)', records)
+          conn.commit()
+          yield conn
+          conn.close()
+
+
+      def test_dataset_converges(dataset):
+          assert compute(dataset) == 42
+    \end{lstlisting}
+\end{frame}
+
+\begin{frame}[fragile]{Unit test frameworks create sandboxes for you}
   \begin{itemize}[<+->]
   \item To reproducibly test code, you need \alert{fixtures}. Fixtures
     pretend to be:
     \begin{enumerate}
-    \item<1-> Databases
-    \item<2-> Datetime
-    \item<2-> Files and directories
-    \item<2-> E-mail SMTP servers
-    \item<2-> \ldots
+    \item<.-> Databases
+    \item<+-> Files and directories
+    \item<.-> E-mail SMTP servers
+    \item<.-> Datetime
+    \item<.-> \ldots
     \end{enumerate}
-  \item \alert{Setup} and \alert{teardown} happen for each fixture.
-  \item Therefore fixtures provide an environment for your code to
-    interact with
-  \item In \texttt{pytest}, \texttt{test\_*} function arguments like
-    \texttt{dataset} here are actually functions!~\ldots which take
-    care of the setup and teardown
-    \begin{lstlisting}
+  \item <.-> These fixtures provide a sandbox replacement for your
+    code to interact with
+  \item In \texttt{pytest}, fixtures like
+    \lstinline[emph=dataset,emphstyle=\underbar]{dataset} are passed
+    as arguments to \texttt{test\_*} functions:
+    \begin{lstlisting}[emph=dataset,emphstyle=\underbar]
       def test_dataset_converges(dataset):
           assert compute(dataset) == 42
     \end{lstlisting}
+  \item<.-> For each fixture, \alert{setup} and \alert{teardown}
+    before and after \lstinline{yield}
   \end{itemize}
 \end{frame}
 

@@ -27,3 +27,7 @@
 
 # Images
 img/*.png
+
+# pytest
+code/.pytest_cache/
+code/__pycache__/
