@@ -1,6 +1,7 @@
 \documentclass[aspectratio=169,color=usenames,dvipsnames]{beamer}
 \usepackage{listings}
 \usepackage{lstautogobble}      % Remove leading indentation in lsitings
+\usepackage{lstlinebgrd}        % Highlight lines
 \usepackage[backend=biber,style=numeric-comp,sorting=none]{biblatex}
 \addbibresource{references.bib}
 
@@ -68,7 +69,10 @@
 \end{frame}
 
 \begin{frame}[fragile]{Test fixtures replace real objects}
-    \begin{lstlisting}
+  \begin{lstlisting}[%
+    linebackgroundcolor={%
+      \ifnumequal{\value{lstnumber}}{9}{\color{yellow!30}}{\color{white}}%
+    }]
       @pytest.fixture
       def dataset():
           conn = sqlite3.connect(':memory:')
@@ -83,7 +87,7 @@
 
       def test_dataset_converges(dataset):
           assert compute(dataset) == 42
-    \end{lstlisting}
+  \end{lstlisting}
 \end{frame}
 
 \begin{frame}[fragile]{Unit test frameworks create sandboxes for you}
