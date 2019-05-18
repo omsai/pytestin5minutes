@@ -143,15 +143,31 @@ TOTAL                   76     10    87%
   \end{enumerate}
 \end{frame}
 
-\begin{frame}{pytest\footnote{The project used to be called  \texttt{py.test}} is simple but powerful from its plugins}
+\begin{frame}[fragile]{pytest\footnote{The project used to be called  \texttt{py.test}} is simple but powerful from its plugins}
   \begin{itemize}
   \item Many plugins to add fixtures
   \item \ldots including plugins to interact with other python programs:
     \begin{itemize}
-    \item \texttt{pytest-pylint}
     \item \texttt{pytest-coverage}
+    \item \texttt{pytest-pylint}
     \end{itemize}
   \end{itemize}
+  \begin{overlayarea}{\linewidth}{7cm}
+    \begin{onlyenv}<2->
+      \begin{lstlisting}[language=]
+============================= FAILURES =============================
+_______________________ [pylint] compute.py ________________________
+C:  1, 0: Missing module docstring (missing-docstring)
+C:  1, 0: Missing function docstring (missing-docstring)
+_____________________ [pylint] test_compute.py _____________________
+C:  1, 0: Missing module docstring (missing-docstring)
+C:  8, 0: Missing function docstring (missing-docstring)
+W: 21,27: Redefining name 'dataset' from outer scope (line 8) (redefined-outer-name)
+C: 21, 0: Missing function docstring (missing-docstring)
+======== 2 failed, 1 passed, 2989 warnings in 1.39 seconds =========
+    \end{lstlisting}
+  \end{onlyenv}
+  \end{overlayarea}
 \end{frame}
 
 \begin{frame}{Special thanks}

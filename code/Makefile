@@ -5,3 +5,6 @@ show-setup-teardown:
 
 show-debug:
 	pytest --setup-show --log-cli-level=DEBUG --log-format="%(levelname)s %(message)s"
+
+show-pylint:
+	pytest --pylint --disable-warnings

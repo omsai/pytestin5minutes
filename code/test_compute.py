@@ -12,10 +12,10 @@ def dataset():
     cursor.execute('CREATE TABLE optimal (domain text, result real)')
     cursor.executemany('INSERT INTO optimal VALUES (?, ?)', records)
     conn.commit()
-    logging.debug('Created %s' % conn)
+    logging.debug('Created %s', conn)
     yield conn
     conn.close()
-    logging.debug('Closed %s' % conn)
+    logging.debug('Closed %s', conn)
 
 
 def test_dataset_converges(dataset):
