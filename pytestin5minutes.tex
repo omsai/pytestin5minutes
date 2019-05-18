@@ -117,10 +117,8 @@ TOTAL                   76     10    87%
 
 \begin{frame}{pytest\footnote{The project used to be called  \texttt{py.test}} is simple but powerful from its plugins}
   \begin{itemize}
-  \item More powerful than python's built-in \texttt{unittest} module
-  \item Better maintained than \texttt{nose2}
-  \item<2-> Many plugins to add fixtures
-  \item<2-> \ldots including plugins to interact with other python programs:
+  \item Many plugins to add fixtures
+  \item \ldots including plugins to interact with other python programs:
     \begin{itemize}
     \item \texttt{pytest-pylint}
     \item \texttt{pytest-coverage}
@@ -144,6 +142,13 @@ TOTAL                   76     10    87%
   \item \fullcite{feathers_working_2005}
   \item Unofficial Software Carpentry lesson:
     \url{https://katyhuff.github.io/python-testing/}
+  \item Other unit testing frameworks:
+    \begin{itemize}
+    \item \texttt{unittest} module built in to python is ok, but not
+      as powerful
+    \item \texttt{nose2} is \texttt{unittest} with plugins, but
+      recommends starting with \texttt{pytest}
+  \end{itemize}
   \item Examples
     \begin{enumerate}
     \item Hundreds of tests for Conway's game of life using
