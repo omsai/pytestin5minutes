@@ -101,8 +101,6 @@
     \item<.-> Datetime
     \item<.-> \ldots
     \end{enumerate}
-  \item <.-> These fixtures provide a sandbox replacement for your
-    code to interact with
   \item In \texttt{pytest}, fixtures like
     \lstinline[emph=dataset,emphstyle=\underbar]{dataset} are passed
     as arguments to \texttt{test\_*} functions:
@@ -112,6 +110,8 @@
     \end{lstlisting}
   \item<.-> For each fixture, \alert{setup} and \alert{teardown}
     before and after \lstinline{yield}
+  \item Therefore fixtures provide a sandbox replacement for your code
+    to interact with
   \end{itemize}
 \end{frame}
 
